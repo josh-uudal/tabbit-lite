@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tabbit Lite settings</title>
+  <script src="../lib/theme.js"></script>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <h1>Tabbit Lite settings</h1>
+
+    <section>
+      <h2 id="theme-label">Theme</h2>
+      <div class="seg" id="theme" role="radiogroup" aria-labelledby="theme-label">
+        <button type="button" role="radio" data-value="dark">Dark</button>
+        <button type="button" role="radio" data-value="light">Light</button>
+      </div>
+    </section>
+
+    <!-- Hidden where the browser has no side panel for extensions (Opera GX). -->
+    <section id="toolbar-section">
+      <h2 id="toolbar-label">Toolbar button opens</h2>
+      <p>The side panel stays open beside the page. You can also right-click the Tabbit Lite icon and choose Open side panel.</p>
+      <div class="seg" id="toolbarAction" role="radiogroup" aria-labelledby="toolbar-label">
+        <button type="button" role="radio" data-value="popup">The popup</button>
+        <button type="button" role="radio" data-value="sidepanel">The side panel</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Backup</h2>
+      <p>Export saves every group to a file. Import adds the groups from a Tabbit or Tabbit Lite file to the ones you have, and never removes any. Deadlines, notes and tags from Tabbit are left out.</p>
+      <div class="buttons">
+        <button type="button" class="btn" id="export">Export</button>
+        <button type="button" class="btn" id="import">Import</button>
+        <input type="file" id="import-file" accept="application/json,.json" aria-label="Backup file" hidden />
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

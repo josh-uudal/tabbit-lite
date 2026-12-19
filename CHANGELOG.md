@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to Tabbit Lite are recorded here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Save the tabs open in a window as a named, coloured group. The tabs close and wait in the list.
+- One list of groups in the popup and the side panel, with search.
+- Open a tab or a whole group, add the page you're on, rename, recolour, and drag groups and tabs into any order.
+- Undo for deleted groups and removed tabs.
+- Dark and light themes.
+- Export a backup, and import one from Tabbit or Tabbit Lite.

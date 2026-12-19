@@ -1,0 +1,11 @@
+# Editor state
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,31 @@
+/* Colours and type for every page. Taken from Tabbit, so the two look related. */
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next'; font-weight: 200 800; font-display: swap;
+  src: url('../assets/fonts/AtkinsonHyperlegibleNext-wght.ttf') format('truetype');
+}
+
+:root {
+  color-scheme: dark;
+  --bg-base: #0B0A08; --bg-surface: #15130F; --bg-card: #1C1915; --bg-hover: #26221C;
+  --border: #2A261F; --border-strong: #3A342A;
+  /* Faint is for lines and borders, never for words. */
+  --text-primary: #F5F0E4; --text-secondary: #CFC7B6; --text-tertiary: #B0A896; --text-faint: #8C8472;
+  /* Amber means "this does something", nothing else. */
+  --accent: #FFB000; --accent-dim: #E09A00; --on-accent: #1A1200; --accent-text: #FFC24D; --accent-line: #FFB000;
+  --on-tint: #14110B; --danger: #FF6A4D; --shadow: rgb(0 0 0 / 0.55);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-base: #FAF7F0; --bg-surface: #F1ECE0; --bg-card: #FFFFFF; --bg-hover: #E6DFCF;
+  --border: #DCD4C3; --border-strong: #B5AB96;
+  --text-primary: #1F1B14; --text-secondary: #474135; --text-tertiary: #5C5546; --text-faint: #857D6B;
+  --accent-text: #7A4F00; --accent-line: #966400; --danger: #B3260C; --shadow: rgb(60 45 10 / 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg-base); color: var(--text-primary); font: 14px/1.3 'Atkinson Hyperlegible Next', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 2px solid var(--accent-line); outline-offset: -2px; }
