@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabbit Lite: put your tabs away in named groups</title>
+<meta name="description" content="A free, simple tab manager for Chrome, Brave and Opera GX. Save a window's tabs as a named group and open them again later.">
+<link rel="icon" href="./icons/icon48.png">
+<!-- The site's home page, served by GitHub Pages (.github/workflows/pages.yml). Layout follows Tabbit's site so the two read as siblings.
+     The demo is the shipped popup with fake browser data (site/demo.html). -->
+<link rel="stylesheet" href="./app/tokens.css">
+<style>
+/* ds-allow-hardcode:start: page layout sizes like Tabbit's site; colours come from app/tokens.css, card icon colours are the group colours in lib/constants.js */
+:root { --page: 1120px; --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 10px; --tick: #59C96B; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font: 400 16px/1.6 'Atkinson Hyperlegible Next', system-ui, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 24px; }
+kbd { font: 500 12px/1 inherit; color: var(--text-secondary); background: var(--bg-base); border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: var(--radius-sm); padding: 3px 6px; white-space: nowrap; }
+code { font-size: 0.95em; color: var(--text-primary); }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg-base) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; text-decoration: none; }
+.brand img { width: 28px; height: 28px; }
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 15px; padding: 10px 12px; border-radius: var(--radius-md); }
+.nav-links a:hover { color: var(--text-primary); background: var(--bg-surface); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; font: 600 15px/1 inherit; text-decoration: none; border-radius: var(--radius-md); border: 1px solid transparent; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-dim); }
+.btn-ghost { color: var(--text-primary); border-color: var(--border-strong); }
+.btn-ghost:hover { background: var(--bg-surface); }
+
+/* Hero */
+.hero { padding: 72px 0 56px; border-bottom: 1px solid var(--border); }
+.hero .wrap { display: grid; grid-template-columns: 1fr 382px; gap: 64px; align-items: center; }
+h1 { font-size: 52px; font-weight: 600; line-height: 1.08; letter-spacing: -1.2px; margin: 0 0 20px; }
+h1 em { font-style: normal; color: var(--accent-text); }
+.lede { font-size: 18px; color: var(--text-secondary); max-width: 34em; margin-bottom: 28px; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.version { font-size: 14px; color: var(--text-tertiary); }
+.ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; padding: 0; list-style: none; font-size: 14px; color: var(--text-secondary); }
+.ticks li::before, .compare li::before { content: ""; display: inline-block; width: 5px; height: 10px; border: solid var(--tick); border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 12px 3px 2px; }
+
+/* Live demo: the real popup is 380 x 560 */
+.live { min-width: 0; }
+.live .clip { max-width: 382px; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); background: var(--bg-base); box-shadow: 0 24px 60px -24px #000; }
+.live iframe { display: block; border: 0; width: 100%; height: 560px; }
+.live p { margin-top: 10px; font-size: 13px; color: var(--text-tertiary); }
+
+/* Sections */
+section { padding: 88px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 64px; }
+.head { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: start; }
+h2 { font-size: 36px; font-weight: 600; line-height: 1.15; letter-spacing: -0.6px; margin: 0 0 14px; }
+.sub { font-size: 17px; color: var(--text-secondary); max-width: 30em; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; display: grid; grid-template-columns: 32px 1fr; gap: 4px 14px; }
+.card .ic { grid-row: span 2; width: 32px; height: 32px; border-radius: var(--radius-md); display: grid; place-items: center; font-weight: 600; font-size: 14px; color: var(--on-tint); }
+.card h3 { font-size: 16px; font-weight: 600; line-height: 1.4; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ic.blue { background: #5B9BFF; } .ic.green { background: #59C96B; } .ic.purple { background: #A78BFA; } .ic.pink { background: #F06BA8; }
+.card p { font-size: 15px; color: var(--text-secondary); }
+
+.compare { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.compare > div { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.compare > div.this { border-color: var(--accent-line); }
+.compare h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; }
+.compare h3 img { width: 24px; height: 24px; }
+.compare ul { list-style: none; display: grid; gap: 8px; color: var(--text-secondary); font-size: 15px; }
+.compare .tag { margin-left: auto; font-size: 13px; font-weight: 500; color: var(--accent-text); }
+.compare .btn { align-self: flex-start; margin-top: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text-tertiary); font-weight: 500; font-size: 14px; }
+td:first-child { padding-right: 24px; white-space: nowrap; }
+td { color: var(--text-secondary); }
+
+.steps { list-style: none; counter-reset: step; display: grid; gap: 12px; }
+.steps li { counter-increment: step; position: relative; padding: 16px 20px 16px 64px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--text-secondary); }
+.steps li b { color: var(--text-primary); font-weight: 600; }
+.steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 20px; top: 16px; font-size: 20px; font-weight: 800; line-height: 1.2; color: var(--accent); }
+.install-cta { margin-top: 24px; }
+
+footer { padding: 28px 0; font-size: 14px; color: var(--text-tertiary); }
+footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .head, .compare { grid-template-columns: 1fr; gap: 36px; }
+  .nav-links { display: none; }
+  .nav .btn { margin-left: auto; }
+  h1 { font-size: 38px; }
+  h2 { font-size: 28px; }
+  .cards { grid-template-columns: 1fr; }
+  section { padding: 64px 0; }
+  td:first-child { white-space: normal; }
+}
+/* ds-allow-hardcode:end */
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="./icons/icon48.png" alt="">Tabbit Lite</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#private">Privacy</a>
+      <a href="https://github.com/josh-uudal/tabbit-lite">GitHub</a>
+    </div>
+    <a class="btn btn-primary" href="#install">Get Tabbit Lite</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Put your tabs away. <em>Open them later.</em></h1>
+      <p class="lede">Save the tabs in a window as a named, coloured group. They close and wait in one tidy list until you need them again.</p>
+      <div class="cta-row">
+        <!-- shortcut: points at one version's file; update it with each release -->
+        <a class="btn btn-primary" href="https://github.com/josh-uudal/tabbit-lite/releases/download/v0.1.0/tabbit-lite-0.1.0.zip">Download Tabbit Lite (.zip)</a>
+        <span class="version">Version 0.1.0 · 183 KB</span>
+      </div>
+      <ul class="ticks">
+        <li>Free and open source</li>
+        <li>No account</li>
+        <li>Works offline</li>
+        <li>Chrome, Brave and Opera GX</li>
+      </ul>
+    </div>
+    <div class="live">
+      <div class="clip"><iframe src="./site/demo.html" title="Demo: Tabbit Lite's popup with six made-up groups. You can try it."></iframe></div>
+      <p>Try it. This is the real popup with made-up groups. Nothing here opens real tabs.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="features">
+  <div class="wrap head">
+    <div>
+      <h2>One list, and nothing else to manage.</h2>
+      <p class="sub">No deadlines, reminders or notes. Just your groups, in the order you put them, in the popup or the side panel.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="ic blue">W</span><h3>Save the whole window</h3><p>Name the group, untick what should stay open, and save. The rest close.</p></div>
+      <div class="card"><span class="ic green">O</span><h3>Open one or all</h3><p>Click a tab to open it, or open the whole group at once.</p></div>
+      <div class="card"><span class="ic purple">D</span><h3>Drag into order <kbd>Alt+↑↓</kbd></h3><p>Move groups and tabs anywhere, even into another group.</p></div>
+      <div class="card"><span class="ic pink">U</span><h3>Undo</h3><p>Deleted the wrong group? Bring it back from the message that appears.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2>Lite or Tabbit?</h2>
+    <p class="sub">Both are free and keep everything on your computer. You can install both; they keep separate lists.</p>
+    <div class="compare">
+      <div class="this">
+        <h3><img src="./icons/icon48.png" alt="">Tabbit Lite<span class="tag">This one</span></h3>
+        <ul>
+          <li>One list of named, coloured groups</li>
+          <li>Search, drag, undo</li>
+          <li>No access to the pages you visit</li>
+        </ul>
+      </div>
+      <div>
+        <h3><img src="./site/tabbit-icon48.png" alt="">Tabbit</h3>
+        <ul>
+          <li>A deadline and reminders on every group</li>
+          <li>Notes, page previews and collections</li>
+          <li>Reopens the next tab you haven't read</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://josh-uudal.github.io/tabbit/">See Tabbit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="private">
+  <div class="wrap head">
+    <div>
+      <h2>Nothing leaves your computer.</h2>
+      <p class="sub">Tabbit Lite makes no network requests. Your groups stay in your browser's own storage until you export a backup.</p>
+    </div>
+    <table>
+      <thead><tr><th>It can</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>See your open tabs</td><td>To list the tabs you can save, then close and reopen them</td></tr>
+        <tr><td>Store data</td><td>To keep your groups on your computer</td></tr>
+        <tr><td>Show site icons</td><td>From the browser's own copy, so no site is asked</td></tr>
+        <tr><td>Use the side panel</td><td>To show the list beside the page</td></tr>
+        <tr><td>Add a menu item</td><td>"Open side panel" on the toolbar icon's right-click menu</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap head">
+    <div>
+      <h2>Install it in a minute.</h2>
+      <p class="sub">Tabbit Lite isn't on the Chrome Web Store yet, so you load it yourself. The code you load is the same code you can read on GitHub.</p>
+      <div class="cta-row install-cta">
+        <a class="btn btn-primary" href="https://github.com/josh-uudal/tabbit-lite/releases/download/v0.1.0/tabbit-lite-0.1.0.zip">Download (.zip)</a>
+        <a class="btn btn-ghost" href="https://github.com/josh-uudal/tabbit-lite">See the code</a>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>Unzip it</b> into a folder you'll keep. The browser loads Tabbit Lite from that folder, so don't delete it.</li>
+      <li><b>Open the extensions page:</b> type <kbd>chrome://extensions</kbd> in the address bar (<kbd>brave://extensions</kbd> in Brave, <kbd>opera://extensions</kbd> in Opera GX).</li>
+      <li><b>Turn on Developer mode</b> with the switch in the top right corner.</li>
+      <li><b>Click Load unpacked</b> and pick the <code>tabbit-lite</code> folder, the one with <code>manifest.json</code> in it. Pin the icon to your toolbar and you're done.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span>Tabbit Lite · MIT license · the demo uses made-up groups</span><a href="https://github.com/josh-uudal/tabbit-lite">GitHub</a><a href="https://josh-uudal.github.io/tabbit/">Tabbit</a></div></footer>
+
+</body>
+</html>

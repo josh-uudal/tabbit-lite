@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Tabbit Lite demo</title>
+  <!-- The shipped popup with fake browser data, for the website's live demo. -->
+  <script src="fake-chrome.js"></script>
+  <script src="../lib/theme.js"></script>
+  <link rel="stylesheet" href="../app/app.css" />
+  <!-- In a frame narrower than the popup (phones), fit the frame instead of being cut off. -->
+  <style>/* ds-allow-hardcode: the popup's own size from app.css */ .is-popup { width: auto; max-width: 380px; height: 100vh; }</style>
+</head>
+<body class="is-popup">
+  <script type="module" src="../app/app.js"></script>
+</body>
+</html>

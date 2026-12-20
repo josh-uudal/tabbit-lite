@@ -2,6 +2,8 @@
 
 A small browser extension that puts open tabs away in named, coloured groups and opens them again later.
 
+**Website and live demo:** https://josh-uudal.github.io/tabbit-lite/
+
 It's the simple version of [Tabbit](https://josh-uudal.github.io/tabbit/): one list, no deadlines, reminders, notes or previews, and no access to the pages you visit. Want those? [Get Tabbit](https://josh-uudal.github.io/tabbit/) instead.
 
 ## Install
