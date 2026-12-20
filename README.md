@@ -10,7 +10,7 @@ It's the simple version of [Tabbit](https://josh-uudal.github.io/tabbit/): one l
 
 Tabbit Lite isn't in a web store, so you load it from a folder.
 
-1. Download `tabbit-lite-X.Y.Z.zip` from the [latest release](https://github.com/josh-uudal/tabbit-lite/releases/latest) and unzip it into a folder you'll keep. The browser loads Tabbit Lite from that folder, so don't delete it.
+1. [Download the latest tabbit-lite.zip](https://github.com/josh-uudal/tabbit-lite/releases/latest/download/tabbit-lite.zip) and unzip it into a folder you'll keep. The browser loads Tabbit Lite from that folder, so don't delete it.
 2. Open your browser's extensions page: `chrome://extensions`, `brave://extensions` or `opera://extensions`.
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and choose the `tabbit-lite` folder, the one with `manifest.json` in it.
@@ -51,6 +51,14 @@ node test/smoke.mjs                # clicks through the real extension in a head
 ```
 
 The second one uses Brave by default. Set `BROWSER` to the path of another Chromium browser to change that.
+
+## Releases
+
+Each push to `main` publishes one [GitHub release](https://github.com/josh-uudal/tabbit-lite/releases).
+The ZIP contains the extension at the final commit. The notes list the commits in the push.
+The source manifest sets the major and minor version. The Release workflow uses its run
+number as the patch version in the ZIP and tag. Retry a failed run in GitHub Actions.
+The workflow replaces the manual `scripts/release.py` tagging step.
 
 ## License
 

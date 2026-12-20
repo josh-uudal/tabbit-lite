@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-20
+
+### Added
+- Try the popup on the [Tabbit Lite website](https://josh-uudal.github.io/tabbit-lite/).
+- Each push to `main` publishes one release covering all its commits.
+
 ### Changed
 - Match Tabbit's text sizes in the popup, side panel and settings.
 - Match Tabbit's 34 px group rows, 30 px tab rows, tree indents and control spacing.
@@ -20,5 +26,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Dark and light themes.
 - Export a backup, and import one from Tabbit or Tabbit Lite.
 
-[Unreleased]: https://github.com/josh-uudal/tabbit-lite/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/josh-uudal/tabbit-lite/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/josh-uudal/tabbit-lite/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/josh-uudal/tabbit-lite/releases/tag/v0.1.0
