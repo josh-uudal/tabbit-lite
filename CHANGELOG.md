@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-20
+
 ### Added
 - Save the tabs open in a window as a named, coloured group. The tabs close and wait in the list.
 - One list of groups in the popup and the side panel, with search.
@@ -12,3 +14,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Undo for deleted groups and removed tabs.
 - Dark and light themes.
 - Export a backup, and import one from Tabbit or Tabbit Lite.
+
+[Unreleased]: https://github.com/josh-uudal/tabbit-lite/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/josh-uudal/tabbit-lite/releases/tag/v0.1.0
