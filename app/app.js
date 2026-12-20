@@ -12,15 +12,15 @@ const ICON = {
   chevron: '<path d="M9 18l6-6-6-6"/>',
   more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
   look: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
-  settings: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
 };
 
 document.body.insertAdjacentHTML("afterbegin", `
   <main class="page" id="main">
     <div class="head">
-      <label class="search">${svg(ICON.look, 14)}<input type="search" id="search" placeholder="Search tabs" aria-label="Search tabs" autocomplete="off" /></label>
-      <button type="button" class="ib" data-do="settings" title="Settings" aria-label="Settings">${svg(ICON.settings)}</button>
-      <button type="button" class="new" id="new" data-do="new">${svg(ICON.plus, 15)}New group</button>
+      <label class="search">${svg(ICON.look, 12)}<input type="search" id="search" placeholder="Search tabs" aria-label="Search tabs" autocomplete="off" /></label>
+      <button type="button" class="ib" data-do="settings" title="Settings" aria-label="Settings">${svg(ICON.settings, 15)}</button>
+      <button type="button" class="new" id="new" data-do="new" title="New group" aria-label="New group">${svg(ICON.plus, 14)}New group</button>
     </div>
     <div class="list" id="list"></div>
   </main>
@@ -76,7 +76,7 @@ function groupHtml(g) {
   const open = !!query.trim() || openIds.has(g.id), name = esc(g.name), id = esc(g.id);
   const label = renaming === g.id
     ? `<input class="rename" id="rename" value="${name}" aria-label="Group name" autocomplete="off" />`
-    : `<button type="button" class="fold" data-do="fold" data-key="f${id}" aria-expanded="${open}" aria-label="${name}, ${tabCount(g.tabs.length)}" title="${name}">${svg(ICON.chevron, 12, "chev")}<span class="sw"></span><span class="name">${name}</span><span class="count">${g.tabs.length}</span></button>`;
+    : `<button type="button" class="fold" data-do="fold" data-key="f${id}" aria-expanded="${open}" aria-label="${name}, ${tabCount(g.tabs.length)}" title="${name}">${svg(ICON.chevron, 10, "chev")}<span class="sw"></span><span class="name">${name}</span><span class="count">${g.tabs.length}</span></button>`;
   return `
   <section class="block" data-g="${id}" style="--g:${COLOR_HEX[g.color]}">
     <div class="group" ${renaming === g.id ? "" : 'draggable="true"'}>${label}

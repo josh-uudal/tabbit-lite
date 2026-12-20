@@ -14,11 +14,11 @@
 :root { --page: 1120px; --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 10px; --tick: #59C96B; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { font: 400 16px/1.6 'Atkinson Hyperlegible Next', system-ui, sans-serif; }
+body { font: 400 16px/1.6 var(--font-ui); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
 .wrap { max-width: var(--page); margin: 0 auto; padding: 0 24px; }
-kbd { font: 500 12px/1 inherit; color: var(--text-secondary); background: var(--bg-base); border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: var(--radius-sm); padding: 3px 6px; white-space: nowrap; }
+kbd { font: 500 12px/1 var(--font-ui); color: var(--text-secondary); background: var(--bg-base); border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: var(--radius-sm); padding: 3px 6px; white-space: nowrap; }
 code { font-size: 0.95em; color: var(--text-primary); }
 
 /* Nav */
@@ -29,7 +29,7 @@ code { font-size: 0.95em; color: var(--text-primary); }
 .nav-links { display: flex; gap: 4px; margin-left: auto; }
 .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 15px; padding: 10px 12px; border-radius: var(--radius-md); }
 .nav-links a:hover { color: var(--text-primary); background: var(--bg-surface); }
-.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; font: 600 15px/1 inherit; text-decoration: none; border-radius: var(--radius-md); border: 1px solid transparent; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; font: 600 15px/1 var(--font-ui); text-decoration: none; border-radius: var(--radius-md); border: 1px solid transparent; }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-dim); }
 .btn-ghost { color: var(--text-primary); border-color: var(--border-strong); }

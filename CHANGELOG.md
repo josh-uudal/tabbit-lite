@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- Match Tabbit's text sizes in the popup, side panel and settings.
+- Match Tabbit's 34 px group rows, 30 px tab rows, tree indents and control spacing.
+- Use Tabbit's dotted T in amber on black so the two toolbar icons stay easy to tell apart.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

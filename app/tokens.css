@@ -7,6 +7,12 @@
 
 :root {
   color-scheme: dark;
+  /* Same type scale as Tabbit's config/tokens.css. */
+  --font-ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-xl: 20px;
   --bg-base: #0B0A08; --bg-surface: #15130F; --bg-card: #1C1915; --bg-hover: #26221C;
   --border: #2A261F; --border-strong: #3A342A;
   /* Faint is for lines and borders, never for words. */
@@ -25,7 +31,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { background: var(--bg-base); color: var(--text-primary); font: 14px/1.3 'Atkinson Hyperlegible Next', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg-base); color: var(--text-primary); font: var(--text-sm)/1.3 var(--font-ui); -webkit-font-smoothing: antialiased; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 :focus-visible { outline: 2px solid var(--accent-line); outline-offset: -2px; }

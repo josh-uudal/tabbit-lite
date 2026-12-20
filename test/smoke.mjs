@@ -270,6 +270,16 @@ try {
   };
   const panel = await openPage(`${base}app/panel.html`, 320, 720);
   await until("the panel", () => panel.run(`document.querySelectorAll(".block").length === 6`));
+  await check("popup and panel use Tabbit's tree row heights and indents", async () => {
+    for (const page of [pop, panel]) {
+      if (!(await page.run(`!!document.querySelector('[data-g=d1] .tab')`))) await page.click("[data-g=d1] .fold");
+      const layout = await page.run(`(() => {
+        const rect = (selector) => document.querySelector("[data-g=d1] " + selector).getBoundingClientRect();
+        return [rect(".group").height, rect(".tab").height, rect(".name").x, rect(".fav").x, rect(".title").x];
+      })()`);
+      assert.deepEqual(layout, [34, 30, 48, 42, 65]);
+    }
+  });
   await check("text and icons are readable in both themes", async () => {
     for (const theme of ["light", "dark"]) {
       await opt.click(`[data-value=${theme}]`);
