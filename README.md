@@ -2,16 +2,16 @@
 
 A small browser extension that puts open tabs away in named, coloured groups and opens them again later.
 
-It's the simple version of [Tabbit](https://github.com/josh-uudal/tabbit): one list, no deadlines, reminders, notes or previews, and no access to the pages you visit.
+It's the simple version of [Tabbit](https://josh-uudal.github.io/tabbit/): one list, no deadlines, reminders, notes or previews, and no access to the pages you visit. Want those? [Get Tabbit](https://josh-uudal.github.io/tabbit/) instead.
 
 ## Install
 
 Tabbit Lite isn't in a web store, so you load it from a folder.
 
-1. Download or clone this repo to a folder you'll keep.
+1. Download `tabbit-lite-X.Y.Z.zip` from the [latest release](https://github.com/josh-uudal/tabbit-lite/releases/latest) and unzip it into a folder you'll keep. The browser loads Tabbit Lite from that folder, so don't delete it.
 2. Open your browser's extensions page: `chrome://extensions`, `brave://extensions` or `opera://extensions`.
 3. Turn on **Developer mode**.
-4. Click **Load unpacked** and choose this folder.
+4. Click **Load unpacked** and choose the `tabbit-lite` folder, the one with `manifest.json` in it.
 
 To save and reopen local files such as PDFs, open Tabbit Lite's **Details** on the extensions page and turn on **Allow access to file URLs**.
 
